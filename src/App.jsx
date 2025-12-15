@@ -1,56 +1,47 @@
-import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-import './App.css'
+// src/App.jsx
+import { useState } from "react";
+import "./App.css";
 import PatientList from "./components/PatientList";
 import Sidebar from "./components/layout/Sidebar";
 import Topbar from "./components/layout/Topbar";
-import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
+import PatientDetailsPage from "./pages/PatientDetailsPage";
 
 function App() {
-  // const [count, setCount] = useState(0)
+  const [view, setView] = useState("patients"); // "patients" | "patientDetails" | "analytics"
+  const [selectedPatient, setSelectedPatient] = useState(null);
 
-  // return (
-  //   <>
-  //     {/* <div>
-  //       <a href="https://vite.dev" target="_blank">
-  //         <img src={viteLogo} className="logo" alt="Vite logo" />
-  //       </a>
-  //       <a href="https://react.dev" target="_blank">
-  //         <img src={reactLogo} className="logo react" alt="React logo" />
-  //       </a>
-  //     </div>
-  //     <h1>Vite + React</h1>
-  //     <div className="card">
-  //       <button onClick={() => setCount((count) => count + 1)}>
-  //         count is {count}
-  //       </button>
-  //       <p>
-  //         Edit <code>src/App.jsx</code> and save to test HMR
-  //       </p>
-  //     </div>
-  //     <p className="read-the-docs">
-  //       Click on the Vite and React logos to learn more
-  //     </p>
-  //     <div className="bg-gray-50 min-h-screen">
-  //       <PatientList />
-  //     </div> */}
+  const handleSelectPatient = (patient) => {
+    setSelectedPatient(patient);
+    setView("patientDetails"); // on passe à la page détails
+  };
 
-  //   </>
-  // );
-  
-  const [view, setView] = useState("patients");
+  const renderContent = () => {
+    if (view === "analytics") return <Analytics />;
+    if (view === "patientDetails")
+      return (
+        <PatientDetailsPage
+          patient={selectedPatient}
+          onBack={() => setView("patients")}
+        />
+      );
+    // vue "patients" = liste simple
+    return (
+      <div className="flex-1 overflow-hidden bg-slate-100">
+        <PatientList onSelectPatient={handleSelectPatient} />
+      </div>
+    );
+  };
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-slate-900">
       <Sidebar onSelect={setView} />
-      <div className="flex flex-col flex-1">
+      <div className="flex flex-col flex-1 bg-slate-100">
         <Topbar />
-        {view === "patients" ? <Dashboard /> : <Analytics />}
+        {renderContent()}
       </div>
     </div>
   );
 }
 
-export default App
+export default App;

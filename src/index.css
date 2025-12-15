@@ -5,7 +5,7 @@
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
+  color: rgba(247, 247, 247, 0.87);
   background-color: #242424;
 
   font-synthesis: none;
@@ -16,20 +16,21 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: #0d1272;
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: #545ced;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #0b1120; /* slate-900 foncé */
+  color: #0f172a; /* texte par défaut foncé (pour les cartes blanches) */
 }
+
 
 h1 {
   font-size: 3.2em;
@@ -57,13 +58,13 @@ button:focus-visible {
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    color: #ffffff;
+    background-color: #370000;
   }
   a:hover {
     color: #747bff;
   }
   button {
-    background-color: #f9f9f9;
+    background-color: #2b0000;
   }
 }
